@@ -10,6 +10,8 @@ type FeaturedMeta = {
   name: string;
   description: string;
   tradeUrl: string;
+  /** Local logo under /public/images/coins */
+  image: string;
   /** Fallback when Atlantis markets scrape is unavailable */
   fallbackPrice: number;
   fallbackChange24h: number;
@@ -23,8 +25,10 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     symbol: "atc",
     name: "Atlantis Coin",
     description:
-      "Atlantis Coin (ATC) is the native coin of AtlantisChain, powering the Atlantis Exchange Pro ecosystem.",
+      "Atlantis Coin (ATC) is the native coin of AtlantisChain, powering the Atlantis Exchange Pro ecosystem. Explorer: https://atcscan.io/",
     tradeUrl: "https://atlantispro.io/spot/ATC_USDA",
+    // Official ATC icon from atc20tokens.site CDN / atcscan branding
+    image: "/images/coins/atc.webp",
     fallbackPrice: 3898.5,
     fallbackChange24h: -0.01,
     fallbackVolume: 386_161_607,
@@ -37,6 +41,7 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     description:
       "USDA is the primary USD-pegged quote currency on Atlantis Exchange Pro.",
     tradeUrl: "https://atlantispro.io/markets",
+    image: "/images/coins/usda.svg",
     fallbackPrice: 1,
     fallbackChange24h: 0,
     fallbackVolume: 500_000_000,
@@ -49,6 +54,7 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     description:
       "ILUC is a digital asset listed on Atlantis Exchange Pro against USDA.",
     tradeUrl: "https://atlantispro.io/spot/ILUC_USDA",
+    image: "/images/coins/iluc.svg",
     fallbackPrice: 0.000164,
     fallbackChange24h: -3.53,
     fallbackVolume: 4_076_680,
@@ -61,6 +67,7 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     description:
       "MAX is a digital asset listed on Atlantis Exchange Pro against USDA.",
     tradeUrl: "https://atlantispro.io/spot/MAX_USDA",
+    image: "/images/coins/max.svg",
     fallbackPrice: 0.00047,
     fallbackChange24h: -2.69,
     fallbackVolume: 829_060,
@@ -126,12 +133,6 @@ export async function fetchAtlantisFeaturedTickers(): Promise<
   }
 }
 
-function letterAvatar(symbol: string): string {
-  const letter = symbol.slice(0, 1).toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#0d9488"/><text x="32" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#fff">${letter}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
 function toCoin(meta: FeaturedMeta, snap: TickerSnap | undefined, rank: number): Coin {
   const price = snap?.price ?? meta.fallbackPrice;
   const ch = snap?.change24h ?? meta.fallbackChange24h;
@@ -148,7 +149,7 @@ function toCoin(meta: FeaturedMeta, snap: TickerSnap | undefined, rank: number):
     id: meta.id,
     symbol: meta.symbol,
     name: meta.name,
-    image: letterAvatar(meta.symbol),
+    image: meta.image,
     current_price: price,
     market_cap: mcap,
     market_cap_rank: rank,

@@ -34,7 +34,7 @@ const coins = [
     featured: true,
     exchange: "Atlantis Exchange Pro",
     trade_url: "https://atlantispro.io/spot/ATC_USDA",
-    image: "",
+    image: "/images/coins/atc.webp",
   },
   {
     id: "usda",
@@ -52,7 +52,7 @@ const coins = [
     featured: true,
     exchange: "Atlantis Exchange Pro",
     trade_url: "https://atlantispro.io/markets",
-    image: "",
+    image: "/images/coins/usda.svg",
   },
   {
     id: "iluc",
@@ -70,7 +70,7 @@ const coins = [
     featured: true,
     exchange: "Atlantis Exchange Pro",
     trade_url: "https://atlantispro.io/spot/ILUC_USDA",
-    image: "",
+    image: "/images/coins/iluc.svg",
   },
   {
     id: "max",
@@ -88,7 +88,7 @@ const coins = [
     featured: true,
     exchange: "Atlantis Exchange Pro",
     trade_url: "https://atlantispro.io/spot/MAX_USDA",
-    image: "",
+    image: "/images/coins/max.svg",
   },
   {
     id: "bitcoin",
