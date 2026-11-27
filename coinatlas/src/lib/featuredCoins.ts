@@ -1,7 +1,25 @@
 import type { Coin, CoinDetail } from "@/lib/api";
 
-/** Priority order on Coin Atlas — ATC always #1. */
-export const FEATURED_PRIORITY = ["atc", "usda", "iluc", "max"] as const;
+/**
+ * Priority order on Coin Atlas — ATC always #1.
+ * Logos sourced from https://atlantischain.org/ Cryptocurrency pages
+ * (plus official ATC icon from atc20tokens CDN).
+ */
+export const FEATURED_PRIORITY = [
+  "atc",
+  "usda",
+  "iluc",
+  "max",
+  "au",
+  "ac",
+  "usdb",
+  "cnyc",
+  "gbpa",
+  "gold",
+  "apec",
+  "dino",
+] as const;
+
 export type FeaturedId = (typeof FEATURED_PRIORITY)[number];
 
 type FeaturedMeta = {
@@ -10,9 +28,9 @@ type FeaturedMeta = {
   name: string;
   description: string;
   tradeUrl: string;
+  pageUrl: string;
   /** Local logo under /public/images/coins */
   image: string;
-  /** Fallback when Atlantis markets scrape is unavailable */
   fallbackPrice: number;
   fallbackChange24h: number;
   fallbackVolume: number;
@@ -25,9 +43,9 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     symbol: "atc",
     name: "Atlantis Coin",
     description:
-      "Atlantis Coin (ATC) is the native coin of AtlantisChain, powering the Atlantis Exchange Pro ecosystem. Explorer: https://atcscan.io/",
+      "Atlantis Coin (ATC) is the native coin of AtlantisChain. Explorer: https://atcscan.io/",
     tradeUrl: "https://atlantispro.io/spot/ATC_USDA",
-    // Official ATC icon from atc20tokens.site CDN / atcscan branding
+    pageUrl: "https://atlantischain.org/",
     image: "/images/coins/atc.webp",
     fallbackPrice: 3898.5,
     fallbackChange24h: -0.01,
@@ -39,9 +57,10 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     symbol: "usda",
     name: "USDA",
     description:
-      "USDA is the primary USD-pegged quote currency on Atlantis Exchange Pro.",
+      "USDA — The Official Stablecoin of the Atlantis Kingdom (atlantischain.org).",
     tradeUrl: "https://atlantispro.io/markets",
-    image: "/images/coins/usda.svg",
+    pageUrl: "https://atlantischain.org/Stablecoin/",
+    image: "/images/coins/usda.png",
     fallbackPrice: 1,
     fallbackChange24h: 0,
     fallbackVolume: 500_000_000,
@@ -51,10 +70,10 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     id: "iluc",
     symbol: "iluc",
     name: "ILUC",
-    description:
-      "ILUC is a digital asset listed on Atlantis Exchange Pro against USDA.",
+    description: "ILUC on AtlantisChain / Atlantis Exchange Pro.",
     tradeUrl: "https://atlantispro.io/spot/ILUC_USDA",
-    image: "/images/coins/iluc.svg",
+    pageUrl: "https://atlantischain.org/ILUC/",
+    image: "/images/coins/iluc.png",
     fallbackPrice: 0.000164,
     fallbackChange24h: -3.53,
     fallbackVolume: 4_076_680,
@@ -64,13 +83,118 @@ export const FEATURED_META: Record<FeaturedId, FeaturedMeta> = {
     id: "max",
     symbol: "max",
     name: "MAX",
-    description:
-      "MAX is a digital asset listed on Atlantis Exchange Pro against USDA.",
+    description: "MAX on AtlantisChain / Atlantis Exchange Pro.",
     tradeUrl: "https://atlantispro.io/spot/MAX_USDA",
-    image: "/images/coins/max.svg",
+    pageUrl: "https://atlantischain.org/MAX/",
+    image: "/images/coins/max.png",
     fallbackPrice: 0.00047,
     fallbackChange24h: -2.69,
     fallbackVolume: 829_060,
+    circulating_supply: 1_000_000_000,
+  },
+  au: {
+    id: "au",
+    symbol: "au",
+    name: "Atlantis Gold",
+    description: "Atlantis Gold (AU): The Pure Digital Gold on AtlantisChain.",
+    tradeUrl: "https://atlantispro.io/spot/AU_USDA",
+    pageUrl: "https://atlantischain.org/AU/",
+    image: "/images/coins/au.png",
+    fallbackPrice: 4299,
+    fallbackChange24h: 0,
+    fallbackVolume: 1_086,
+    circulating_supply: 1_000_000,
+  },
+  ac: {
+    id: "ac",
+    symbol: "ac",
+    name: "AC",
+    description: "AC on AtlantisChain.",
+    tradeUrl: "https://atlantispro.io/spot/AC_USDA",
+    pageUrl: "https://atlantischain.org/AC/",
+    image: "/images/coins/ac.png",
+    fallbackPrice: 5100,
+    fallbackChange24h: 0,
+    fallbackVolume: 8_638,
+    circulating_supply: 1_000_000,
+  },
+  usdb: {
+    id: "usdb",
+    symbol: "usdb",
+    name: "USDB",
+    description:
+      "USDB — Stablecoin for CEX/DEX payments in the Atlantis ecosystem.",
+    tradeUrl: "https://atlantispro.io/spot/USDB_USDA",
+    pageUrl: "https://atlantischain.org/USDB/",
+    image: "/images/coins/usdb.png",
+    fallbackPrice: 1,
+    fallbackChange24h: 0,
+    fallbackVolume: 100_000,
+    circulating_supply: 1_000_000_000,
+  },
+  cnyc: {
+    id: "cnyc",
+    symbol: "cnyc",
+    name: "CNYC",
+    description: "CNYC — Chinese Yuan stablecoin on AtlantisChain.",
+    tradeUrl: "https://atlantispro.io/spot/CNYC_USDA",
+    pageUrl: "https://atlantischain.org/CNYC/",
+    image: "/images/coins/cnyc.png",
+    fallbackPrice: 0.1495,
+    fallbackChange24h: 0,
+    fallbackVolume: 75_902,
+    circulating_supply: 1_000_000_000,
+  },
+  gbpa: {
+    id: "gbpa",
+    symbol: "gbpa",
+    name: "GBPA",
+    description: "GBPA — GBP stablecoin on AtlantisChain.",
+    tradeUrl: "https://atlantispro.io/spot/GBPA_USDA",
+    pageUrl: "https://atlantischain.org/GBPA/",
+    image: "/images/coins/gbpa.png",
+    fallbackPrice: 1.3199,
+    fallbackChange24h: 0,
+    fallbackVolume: 20_949,
+    circulating_supply: 1_000_000_000,
+  },
+  gold: {
+    id: "gold",
+    symbol: "gold",
+    name: "GOLD",
+    description: "GOLD on AtlantisChain.",
+    tradeUrl: "https://atlantispro.io/spot/GOLD_USDA",
+    pageUrl: "https://atlantischain.org/GOLD/",
+    image: "/images/coins/gold.png",
+    fallbackPrice: 1,
+    fallbackChange24h: 0,
+    fallbackVolume: 10_000,
+    circulating_supply: 1_000_000_000,
+  },
+  apec: {
+    id: "apec",
+    symbol: "apec",
+    name: "APEC",
+    description: "APEC on AtlantisChain.",
+    tradeUrl: "https://atlantispro.io/spot/APEC_USDA",
+    pageUrl: "https://atlantischain.org/APEC/",
+    image: "/images/coins/apec.png",
+    fallbackPrice: 0.0199,
+    fallbackChange24h: 20.61,
+    fallbackVolume: 16_601,
+    circulating_supply: 1_000_000_000,
+  },
+  dino: {
+    id: "dino",
+    symbol: "dino",
+    name: "DINO",
+    description: "DINO on Atlantis Exchange Pro.",
+    tradeUrl: "https://atlantispro.io/spot/DINO_USDA",
+    pageUrl: "https://atlantispro.io/spot/DINO_USDA",
+    image: "/images/coins/dino.png",
+    fallbackPrice: 0.00029,
+    fallbackChange24h: -67.78,
+    fallbackVolume: 290,
     circulating_supply: 1_000_000_000,
   },
 };
@@ -92,7 +216,9 @@ function parseNum(s: string): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Pull ATC/USDA, ILUC/USDA, MAX/USDA (and USDA≈1) from Atlantis Pro markets HTML. */
+const TICKER_SYMBOLS = FEATURED_PRIORITY.map((s) => s.toUpperCase()).join("|");
+
+/** Pull featured pairs from Atlantis Pro markets HTML. */
 export async function fetchAtlantisFeaturedTickers(): Promise<
   Partial<Record<FeaturedId, TickerSnap>>
 > {
@@ -113,12 +239,15 @@ export async function fetchAtlantisFeaturedTickers(): Promise<
       },
     };
 
-    const rowRe =
-      /\|\s*(ATC|ILUC|MAX)\/USDA\s*\|\s*([0-9.]+)\s*\|\s*([+-]?[0-9.]+)\s*%?\s*\|\s*([0-9.]+)\s*\|\s*([0-9.]+)\s*\|\s*([0-9.]+)/gi;
+    const rowRe = new RegExp(
+      `\\|\\s*(${TICKER_SYMBOLS})\\/USDA\\s*\\|\\s*([0-9.]+)\\s*\\|\\s*([+-]?[0-9.]+)\\s*%?\\s*\\|\\s*([0-9.]+)\\s*\\|\\s*([0-9.]+)\\s*\\|\\s*([0-9.]+)`,
+      "gi"
+    );
 
     let m: RegExpExecArray | null;
     while ((m = rowRe.exec(html))) {
       const id = m[1].toLowerCase() as FeaturedId;
+      if (!isFeaturedId(id)) continue;
       out[id] = {
         price: parseNum(m[2]),
         change24h: parseNum(m[3]),
@@ -133,7 +262,11 @@ export async function fetchAtlantisFeaturedTickers(): Promise<
   }
 }
 
-function toCoin(meta: FeaturedMeta, snap: TickerSnap | undefined, rank: number): Coin {
+function toCoin(
+  meta: FeaturedMeta,
+  snap: TickerSnap | undefined,
+  rank: number
+): Coin {
   const price = snap?.price ?? meta.fallbackPrice;
   const ch = snap?.change24h ?? meta.fallbackChange24h;
   const vol = snap?.volume ?? meta.fallbackVolume;
@@ -206,10 +339,10 @@ export async function getFeaturedCoinDetail(
       large: coin.image,
     },
     market_cap_rank: coin.market_cap_rank,
-    categories: ["Atlantis Exchange Pro", "Featured"],
+    categories: ["AtlantisChain", "Featured"],
     links: {
-      homepage: ["https://atlantispro.io/"],
-      blockchain_site: [],
+      homepage: [meta.pageUrl, "https://atlantispro.io/"],
+      blockchain_site: ["https://atcscan.io/"],
       official_forum_url: [],
       twitter_screen_name: "",
       subreddit_url: "",
@@ -227,7 +360,9 @@ export async function getFeaturedCoinDetail(
       low_24h: { usd: coin.low_24h },
       market_cap: { usd: coin.market_cap },
       market_cap_rank: coin.market_cap_rank,
-      fully_diluted_valuation: { usd: coin.fully_diluted_valuation ?? coin.market_cap },
+      fully_diluted_valuation: {
+        usd: coin.fully_diluted_valuation ?? coin.market_cap,
+      },
       total_volume: { usd: coin.total_volume },
       circulating_supply: coin.circulating_supply,
       total_supply: coin.total_supply,

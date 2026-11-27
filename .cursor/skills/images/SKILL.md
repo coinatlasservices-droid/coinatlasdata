@@ -11,30 +11,25 @@ description: >-
 
 ## Layout
 
-Store logos in:
+Store logos in `coinatlas/public/images/coins/` (served as `/images/coins/<file>`).
+
+Primary AtlantisChain Cryptocurrency logos (from [atlantischain.org](https://atlantischain.org/)):
 
 ```
-coinatlas/public/images/coins/
-  atc.webp          # official ATC icon (preferred)
-  atc.png           # PNG fallback
-  atc-128.png       # small table icon
-  usda.svg
-  iluc.svg
-  max.svg
-  atc20tokens-logo.svg
-  ATC_icon.webp     # source from atc20 CDN
+atc.webp / atc.png     # ATC (from atc20tokens CDN)
+usda.png               # Stablecoin page
+iluc.png max.png au.png ac.png usdb.png cnyc.png gbpa.png gold.png apec.png dino.png
 ```
 
-Serve in the app as `/images/coins/<file>`.
+Keep logos ≤ 256×256 PNG/WebP. Do not commit multi‑MB originals.
 
 ## Sources
 
 | Asset | Source |
 |-------|--------|
-| ATC official icon | `https://pub-c7e830473d4248d3ac5ba3b847624e30.r2.dev/news/ATC_icon.webp` (from [atc20tokens.site](https://atc20tokens.site/)) |
-| ATC explorer brand | [atcscan.io](https://atcscan.io/) (`/apple-icon.png`, favicon) |
-| ATC20 site mark | `https://atc20tokens.site/favicon.svg` |
-| Live prices context | [atlantispro.io/markets](https://atlantispro.io/markets) |
+| Cryptocurrency logos | [atlantischain.org](https://atlantischain.org/) coin pages (`gallery/…Logo…png` or `gallery_gen/…`) |
+| ATC official icon | `https://pub-c7e830473d4248d3ac5ba3b847624e30.r2.dev/news/ATC_icon.webp` |
+| Live prices | [atlantispro.io/markets](https://atlantispro.io/markets) |
 
 ## Workflow: add or refresh a logo
 
