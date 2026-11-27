@@ -4,6 +4,7 @@ import {
   formatCurrency,
   formatNumber,
 } from "@/lib/format";
+import { getAtlantisBuyUrl } from "@/lib/atlantisTrade";
 import PercentChange from "@/components/PercentChange";
 import WatchlistButton from "@/components/WatchlistButton";
 
@@ -185,12 +186,14 @@ export default function CoinHero({ coin }: Props) {
               </svg>
               Boost
             </button>
-            <button
-              type="button"
+            <a
+              href={getAtlantisBuyUrl({ id: coin.id, symbol: coin.symbol })}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold transition-colors"
             >
               Buy {coin.symbol.toUpperCase()}
-            </button>
+            </a>
           </div>
         </div>
       </div>

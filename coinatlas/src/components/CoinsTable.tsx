@@ -9,6 +9,7 @@ import {
   formatCurrency,
   formatNumber,
 } from "@/lib/format";
+import { getAtlantisBuyUrl } from "@/lib/atlantisTrade";
 import PercentChange from "./PercentChange";
 import Sparkline from "./Sparkline";
 import { useWatchlist } from "@/lib/watchlist";
@@ -302,14 +303,16 @@ export default function CoinsTable({ coins, view }: Props) {
                             </span>
                           </div>
                         </Link>
-                        <button
-                          type="button"
+                        <a
+                          href={getAtlantisBuyUrl({ id: c.id, symbol: c.symbol })}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           data-row-stop
                           onClick={(e) => e.stopPropagation()}
                           className="ml-2 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full border border-brand-400/40 text-brand-600 dark:text-brand-300 bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-500 hover:text-white hover:border-brand-500 cursor-pointer transition-colors"
                         >
                           Buy
-                        </button>
+                        </a>
                       </div>
                     </td>
                     <td className="px-3 py-3.5 text-right font-medium tabular-nums">
