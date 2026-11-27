@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getGlobal } from "@/lib/api";
+import { getGlobal, type GlobalStats } from "@/lib/api";
 import { formatCompactCurrency, formatNumber } from "@/lib/format";
 
 export default async function StatusBar() {
-  let g;
+  let g: GlobalStats;
   try {
     g = await getGlobal();
   } catch {

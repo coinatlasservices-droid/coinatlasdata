@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCategories } from "@/lib/api";
+import { getCategories, type CategoryListItem } from "@/lib/api";
 import { formatCompactCurrency } from "@/lib/format";
 import PercentChange from "@/components/PercentChange";
 
@@ -12,7 +12,7 @@ export const metadata = {
 };
 
 export default async function CategoriesPage() {
-  let cats;
+  let cats: CategoryListItem[] = [];
   let error: string | null = null;
   try {
     cats = await getCategories();

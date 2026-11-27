@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getNftList } from "@/lib/api";
+import { getNftList, type NftListItem } from "@/lib/api";
 
 export const revalidate = 600;
 
@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default async function NftsPage() {
-  let nfts;
+  let nfts: NftListItem[] = [];
   let error: string | null = null;
   try {
     nfts = await getNftList();

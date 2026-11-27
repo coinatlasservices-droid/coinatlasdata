@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getMarketsByCategory } from "@/lib/api";
+import { getMarketsByCategory, type Coin } from "@/lib/api";
 import CoinsTable from "@/components/CoinsTable";
 
 export const revalidate = 600;
@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default async function YieldPage() {
-  let coins;
+  let coins: Coin[] = [];
   let error: string | null = null;
   try {
     coins = await getMarketsByCategory("yield-aggregator", 1, 100);

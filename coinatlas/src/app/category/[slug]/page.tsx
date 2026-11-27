@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getMarketsByCategory } from "@/lib/api";
+import { getMarketsByCategory, type Coin } from "@/lib/api";
 import { findCategoryLabel } from "@/lib/categories";
 import CoinsTable from "@/components/CoinsTable";
 
@@ -26,7 +26,7 @@ export default async function CategoryPage({
   const { slug } = await Promise.resolve(params);
   const label = findCategoryLabel(slug);
 
-  let coins;
+  let coins: Coin[] = [];
   let error: string | null = null;
   try {
     coins = await getMarketsByCategory(slug, 1, 100);

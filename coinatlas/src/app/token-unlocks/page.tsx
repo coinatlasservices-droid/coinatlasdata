@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getMarkets } from "@/lib/api";
+import { getMarkets, type Coin } from "@/lib/api";
 import { formatCompactCurrency, formatNumber, formatPercent } from "@/lib/format";
 
 export const revalidate = 600;
@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default async function TokenUnlocksPage() {
-  let coins;
+  let coins: Coin[] = [];
   let error: string | null = null;
   try {
     coins = await getMarkets(1, 100);

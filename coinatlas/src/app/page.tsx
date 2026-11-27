@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getMarkets, getTrending } from "@/lib/api";
+import { getMarkets, getTrending, type Coin } from "@/lib/api";
 import StatCards from "@/components/StatCards";
 import InsightPills from "@/components/InsightPills";
 import CategoryTabs from "@/components/CategoryTabs";
@@ -22,7 +22,7 @@ export default async function HomePage({
   const page = Math.max(1, parseInt(sp.page ?? "1", 10) || 1);
   const view = sp.view;
 
-  let coins;
+  let coins: Coin[] = [];
   let error: string | null = null;
 
   try {
@@ -45,7 +45,7 @@ export default async function HomePage({
         `https://api.coingecko.com/api/v3/coins/markets?${params}`,
         { next: { revalidate: 120 }, headers: { accept: "application/json" } }
       );
-      coins = res.ok ? await res.json() : [];
+      coins = res.ok ? ((await res.json()) as Coin[]) : [];
     } else if (view === "new") {
       // Show pages further down as a proxy for "recently added"
       coins = await getMarkets(page, 50);

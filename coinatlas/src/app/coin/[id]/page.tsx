@@ -6,6 +6,7 @@ import {
   getCoin,
   getCoinChart,
   getCoinTickers,
+  type CoinDetail,
 } from "@/lib/api";
 import AutoRetry from "@/components/coin/AutoRetry";
 import { formatCurrency } from "@/lib/format";
@@ -47,7 +48,7 @@ export default async function CoinPage({
 }) {
   const { id } = await Promise.resolve(params);
 
-  let coin;
+  let coin: CoinDetail;
   try {
     coin = await getCoin(id);
   } catch (err) {
