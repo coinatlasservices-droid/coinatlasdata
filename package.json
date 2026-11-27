@@ -1,0 +1,10 @@
+{
+  "name": "coinatlas-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix coinatlas",
+    "build": "npm run build --prefix coinatlas",
+    "start": "npm run start --prefix coinatlas",
+    "lint": "npm run lint --prefix coinatlas"
+  }
+}
