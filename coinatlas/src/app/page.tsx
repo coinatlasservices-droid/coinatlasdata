@@ -1,5 +1,9 @@
 import { Suspense } from "react";
 import { getMarkets, getTrending, type Coin } from "@/lib/api";
+import {
+  getFeaturedCoins,
+  prioritizeFeatured,
+} from "@/lib/featuredCoins";
 import StatCards from "@/components/StatCards";
 import InsightPills from "@/components/InsightPills";
 import CategoryTabs from "@/components/CategoryTabs";
@@ -26,6 +30,8 @@ export default async function HomePage({
   let error: string | null = null;
 
   try {
+    const featuredPromise = getFeaturedCoins();
+
     if (view === "trending") {
       const trending = await getTrending();
       const ids = trending.coins
@@ -46,11 +52,21 @@ export default async function HomePage({
         { next: { revalidate: 120 }, headers: { accept: "application/json" } }
       );
       coins = res.ok ? ((await res.json()) as Coin[]) : [];
+      coins = prioritizeFeatured(coins, await featuredPromise);
     } else if (view === "new") {
       // Show pages further down as a proxy for "recently added"
       coins = await getMarkets(page, 50);
     } else {
       coins = await getMarkets(page, 50);
+      // Pin ATC, USDA, ILUC, MAX at the top of page 1 (ATC = #1).
+      if (page === 1 && (!view || view === "all")) {
+        coins = prioritizeFeatured(coins, await featuredPromise);
+      } else if (page === 1 && (view === "watchlist" || view === "gainers" || view === "losers")) {
+        // Include featured assets in these views without forcing rank order.
+        const featured = await featuredPromise;
+        const ids = new Set(coins.map((c) => c.id));
+        coins = [...featured.filter((c) => !ids.has(c.id)), ...coins];
+      }
     }
   } catch (e) {
     error = (e as Error).message;

@@ -1,10 +1,15 @@
 import { getMarkets } from "@/lib/api";
+import { getFeaturedCoins, prioritizeFeatured } from "@/lib/featuredCoins";
 import TickerMarquee, { type TickerItem } from "./TickerMarquee";
 
 export default async function PriceTicker() {
   let items: TickerItem[] = [];
   try {
-    const coins = await getMarkets(1, 25);
+    const [featured, markets] = await Promise.all([
+      getFeaturedCoins(),
+      getMarkets(1, 25),
+    ]);
+    const coins = prioritizeFeatured(markets, featured);
     items = coins
       .filter((c) => c && typeof c.current_price === "number")
       .map((c) => ({

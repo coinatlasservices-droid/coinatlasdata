@@ -8,6 +8,10 @@ import {
   getCoinTickers,
   type CoinDetail,
 } from "@/lib/api";
+import {
+  getFeaturedCoinDetail,
+  isFeaturedId,
+} from "@/lib/featuredCoins";
 import AutoRetry from "@/components/coin/AutoRetry";
 import { formatCurrency } from "@/lib/format";
 import CoinHero from "@/components/coin/CoinHero";
@@ -31,7 +35,8 @@ export async function generateMetadata({
 }) {
   const { id } = await Promise.resolve(params);
   try {
-    const coin = await getCoin(id);
+    const coin =
+      (await getFeaturedCoinDetail(id)) ?? (await getCoin(id));
     return {
       title: `${coin.name} Price (${coin.symbol.toUpperCase()}) — Live Chart & Market Cap | Coin Atlas`,
       description: `Live ${coin.name} (${coin.symbol.toUpperCase()}) price, market cap, charts, exchanges, and stats. ${coin.name} is currently ${formatCurrency(coin.market_data.current_price.usd)}.`,
@@ -49,38 +54,74 @@ export default async function CoinPage({
   const { id } = await Promise.resolve(params);
 
   let coin: CoinDetail;
-  try {
-    coin = await getCoin(id);
-  } catch (err) {
-    if (err instanceof CoinGeckoNotFoundError) {
-      return notFound();
-    }
-    return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <div className="text-5xl mb-2">⚠</div>
-        <h1 className="text-2xl font-semibold mb-2">
-          Couldn't load this coin right now
-        </h1>
-        <p className="text-[var(--text-muted)] mb-6">
-          The market data provider is rate-limiting us. We'll try again
-          automatically in a moment.
-        </p>
-        <div className="flex flex-col items-center gap-3">
-          <Link
-            href={`/coin/${id}`}
-            className="inline-flex items-center px-4 py-2 rounded-lg bg-brand-500 text-white font-medium hover:bg-brand-600 transition-colors"
-          >
-            Retry now
-          </Link>
-          <AutoRetry initialDelay={4} maxAttempts={5} />
+  const featured = await getFeaturedCoinDetail(id);
+  if (featured) {
+    coin = featured;
+  } else {
+    try {
+      coin = await getCoin(id);
+    } catch (err) {
+      if (err instanceof CoinGeckoNotFoundError) {
+        return notFound();
+      }
+      return (
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+          <div className="text-5xl mb-2">⚠</div>
+          <h1 className="text-2xl font-semibold mb-2">
+            Couldn't load this coin right now
+          </h1>
+          <p className="text-[var(--text-muted)] mb-6">
+            The market data provider is rate-limiting us. We'll try again
+            automatically in a moment.
+          </p>
+          <div className="flex flex-col items-center gap-3">
+            <Link
+              href={`/coin/${id}`}
+              className="inline-flex items-center px-4 py-2 rounded-lg bg-brand-500 text-white font-medium hover:bg-brand-600 transition-colors"
+            >
+              Retry now
+            </Link>
+            <AutoRetry initialDelay={4} maxAttempts={5} />
+          </div>
         </div>
-      </div>
-    );
+      );
+    }
   }
 
   const [chart, tickersData] = await Promise.all([
-    getCoinChart(id, 1).catch(() => ({ prices: [], market_caps: [] })),
-    getCoinTickers(id).catch(() => ({ name: id, tickers: [] })),
+    isFeaturedId(id)
+      ? Promise.resolve({ prices: [] as [number, number][], market_caps: [] as [number, number][] })
+      : getCoinChart(id, 1).catch(() => ({ prices: [], market_caps: [] })),
+    isFeaturedId(id)
+      ? Promise.resolve({
+          name: id,
+          tickers: [
+            {
+              base: coin.symbol.toUpperCase(),
+              target: "USDA",
+              market: {
+                name: "Atlantis Exchange Pro",
+                identifier: "atlantispro",
+                has_trading_incentive: false,
+              },
+              last: coin.market_data.current_price.usd,
+              volume: coin.market_data.total_volume.usd,
+              converted_last: { btc: 0, eth: 0, usd: coin.market_data.current_price.usd },
+              converted_volume: { btc: 0, eth: 0, usd: coin.market_data.total_volume.usd },
+              trust_score: "green" as const,
+              bid_ask_spread_percentage: 0.1,
+              timestamp: new Date().toISOString(),
+              last_traded_at: new Date().toISOString(),
+              last_fetch_at: new Date().toISOString(),
+              is_anomaly: false,
+              is_stale: false,
+              trade_url: `https://atlantispro.io/spot/${coin.symbol.toUpperCase()}_USDA`,
+              token_info_url: null,
+              coin_id: coin.id,
+            },
+          ],
+        })
+      : getCoinTickers(id).catch(() => ({ name: id, tickers: [] })),
   ]);
 
   const tabs: CoinTab[] = [
